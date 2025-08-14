@@ -17,4 +17,10 @@ class Post extends Model
     {
         return $this->belongsTo(Category::class);
     }
+
+    // Define the relationship: Post belongs to User
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 }
