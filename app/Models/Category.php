@@ -11,4 +11,10 @@ class Category extends Model
 
     // Enable timestamps (this is enabled by default in Laravel)
     public $timestamps = true;
+
+    // Define the relationship: Category has many Posts
+    public function posts()
+    {
+        return $this->hasMany(Post::class);
+    }
 }

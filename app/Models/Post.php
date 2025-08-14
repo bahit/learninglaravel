@@ -11,4 +11,10 @@ class Post extends Model
 
     // Enable timestamps (this is enabled by default in Laravel)
     public $timestamps = true;
+
+    // Define the relationship: Post belongs to Category
+    public function category()
+    {
+        return $this->belongsTo(Category::class);
+    }
 }
