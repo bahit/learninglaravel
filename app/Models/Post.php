@@ -1,32 +1,25 @@
 <?php
 
-namespace App\Models;
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
 
-use Illuminate\Database\Eloquent\Model;
-
-class Post extends Model
+class CreatePostsTable extends Migration
 {
-    // Allow mass assignment for these fields
-    protected $fillable = ['title', 'content', 'category_id', 'user_id'];
-
-    // Enable timestamps (this is enabled by default in Laravel)
-    public $timestamps = true;
-
-    // Define the relationship: Post belongs to Category
-    public function category()
+    public function up()
     {
-        return $this->belongsTo(Category::class);
+        Schema::create('posts', function (Blueprint $table) {
+            $table->id();
+            $table->string('title');
+            $table->text('content');
+            $table->foreignId('category_id')->constrained()->onDelete('cascade');
+            $table->foreignId('user_id')->constrained()->onDelete('cascade');
+            $table->timestamps();
+        });
     }
 
-    // Define the relationship: Post belongs to User
-    public function user()
+    public function down()
     {
-        return $this->belongsTo(User::class);
-    }
-
-    // Define the relationship: Post has many Comments
-    public function comments()
-    {
-        return $this->hasMany(Comment::class);
+        Schema::dropIfExists('posts');
     }
 }
